@@ -1,4 +1,8 @@
 {
+	"prettier.prettierPath": "./node_modules/prettier",
+	"prettier.configPath": ".prettierrc.cjs",
+	"prettier.resolveGlobalModules": false,
+
 	"editor.wordWrap": "on",
 	"editor.fontFamily": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace",
 	"editor.fontLigatures": true,
