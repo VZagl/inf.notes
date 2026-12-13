@@ -1,23 +1,33 @@
 {
 	"name": "inf.notes",
 	"version": "1.0.0",
+	"type": "module",
 	"description": "",
 	"main": "readme.md",
 	"scripts": {
 		"preinstall": "npx only-allow pnpm",
-		"format": "prettier --write \"**/*.{md,json,css,scss,ts,tsx,js,jsx,html,htm,yml,yaml}\""
+		"prepare": "husky",
+		"verify:fast": "pnpm lint",
+		"lint": "eslint .",
+		"format": "prettier --write ."
 	},
 	"keywords": [],
 	"author": "Zahliada VM",
 	"license": "Unlicense",
 	"dependencies": {
-		"prettier": "^3.9.6",
+		"prettier": "^3.10.2",
 		"prettier-plugin-css-order": "^2.2.0",
 		"prettier-plugin-organize-attributes": "^1.0.0",
 		"prettier-plugin-organize-imports": "^4.3.0"
 	},
-	"packageManager": "pnpm@12.4.2+sha512.08adc6613180275c7c9edada39dcf08c9c61ad4e7eaf330a4f3461f102b0f907423454d117f98e72d47fef0616070644d7bffc973a6a57f5090a6d7c368b07c9",
 	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.17.0",
 		"husky": "^9.1.7"
-	}
+	},
+	"lint-staged": {
+		"*.{ts,tsx,js,jsx,mjs,cjs}": "eslint --fix",
+		"*": "prettier --write --ignore-unknown"
+	},
+	"packageManager": "pnpm@12.4.2+sha512.08adc6613180275c7c9edada39dcf08c9c61ad4e7eaf330a4f3461f102b0f907423454d117f98e72d47fef0616070644d7bffc973a6a57f5090a6d7c368b07c9"
 }

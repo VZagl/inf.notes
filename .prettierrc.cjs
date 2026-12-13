@@ -9,6 +9,7 @@ module.exports = {
 	bracketSameLine: false,
 	arrowParens: 'always',
 	printWidth: 110,
+	endOfLine: 'lf',
 	semi: true,
 	embeddedLanguageFormatting: 'auto',
 	plugins: [
