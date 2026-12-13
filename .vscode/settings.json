@@ -1,13 +1,14 @@
 {
-	"prettier.prettierPath": "./node_modules/prettier",
-	"prettier.configPath": ".prettierrc.cjs",
-	"prettier.resolveGlobalModules": false,
-
 	"editor.wordWrap": "on",
 	"editor.fontFamily": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace",
 	"editor.fontLigatures": true,
 	"editor.fontWeight": "normal",
 	"diffEditor.renderSideBySide": false,
+	"files.eol": "\n",
+
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"prettier.prettierPath": "./node_modules/prettier",
+	"prettier.requireConfig": true,
 
 	"workbench.colorCustomizations": {
 		"editor.selectionBackground": "#4d2e19cc",
@@ -45,14 +46,6 @@
 		"diffEditorGutter.removedLineBackground": "#f14c4c55",
 		"diffEditorOverview.insertedForeground": "#3fb950cc",
 		"diffEditorOverview.removedForeground": "#f14c4ccc"
-	},
-
-	"[typescript]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
-	},
-
-	"[typescriptreact]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
 
 	"logFileHighlighter.customPatterns": [
