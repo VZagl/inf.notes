@@ -101,7 +101,6 @@
 			"**/vscode-chat-code-block": true
 		},
 		"eol": "\n",
-		"eol": "\n",
 		"associations": {
 			"*.ts": "typescript"
 		}
@@ -558,7 +557,6 @@
 		"editor.inlayHints.maximumLength": 0
 	},
 	"diffEditor.ignoreTrimWhitespace": false,
-	"diffEditor.ignoreTrimWhitespace": false,
 	"chat.tools.terminal.autoApprove": {
 		"git rev-parse": true,
 		"git --no-pager diff --staged": {
@@ -586,5 +584,6 @@
 	"window.autoDetectColorScheme": false,
 	"cursor.composer.queueMessageDefaultBehavior": "stop-and-send",
 	"cursor.composer.codeBlockWordWrap": true,
-	"cursor.composer.textSizeScale": 1.15
+	"cursor.composer.textSizeScale": 1.15,
+	"i18n-ally.dirStructure": "auto"
 }
