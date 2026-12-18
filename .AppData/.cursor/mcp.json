@@ -7,6 +7,10 @@
 		"sequential-thinking": {
 			"command": "npx",
 			"args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+		},
+		"solidcraft": {
+			"args": ["mcp"],
+			"command": "C:\\Program Files\\SolidCraft\\solidcraft-cli.exe"
 		}
 	}
 }
