@@ -169,7 +169,7 @@ openspec update
 
 **Store** — отдельный git-репозиторий с той же структурой `openspec/` (спеки и changes), на который ссылаются кодовые репозитории. Нужен при фичах через несколько репо или когда планирование не должно лежать в прикладном репо.
 
-Руководство: [Stores](https://openspec.dev/docs/stores).
+Мануал серии: [Stores](Stores/Stores.md), [Настройка Stores](Stores/Настройка%20Stores.md), [Процесс работы со Stores](Stores/Процесс%20работы%20со%20Stores.md). Официально: [Stores](https://openspec.dev/docs/stores).
 
 ## CLI в двух словах
 
@@ -188,6 +188,7 @@ openspec update
 - [Установка OpenSpec](Установка%20OpenSpec.md) — CLI, `init`, обновление и удаление
 - [ops-init.md](ops-init.md) — slash-команда `/ops-init`: init + `config.yaml` с journal (копировать в `.cursor/commands/`)
 - [Процесс работы с OpenSpec](Процесс%20работы%20с%20OpenSpec.md) — цикл explore → archive, примеры в чате
+- [Stores](Stores/Stores.md) — общий planning-репозиторий для нескольких проектов (beta)
 - [Quickstart](https://openspec.dev/docs/quickstart) — первый change от идеи до архива
 - [Upgrade to 2.0](https://openspec.dev/docs/upgrade-to-2) — если в проекте остались команды `/opsx:*` из 1.x
 

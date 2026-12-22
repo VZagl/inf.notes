@@ -302,7 +302,7 @@ openspec view
 openspec list
 openspec list --specs
 openspec show add-rate-limiting
-openspec status add-rate-limiting
+openspec status --change add-rate-limiting
 openspec validate
 openspec archive add-rate-limiting
 ```
@@ -362,5 +362,5 @@ OpenSpec не заменяет git workflow:
 - [OpenSpec.md](OpenSpec.md)
 - [Установка OpenSpec](Установка%20OpenSpec.md)
 - [Quickstart](https://openspec.dev/docs/quickstart)
-- [Stores](https://openspec.dev/docs/stores) — общий planning-репозиторий (beta)
+- [Stores](Stores/Stores.md) — общий planning-репозиторий для нескольких проектов (beta); официально: [Stores](https://openspec.dev/docs/stores)
 - [Community](https://openspec.dev/docs/community) — примеры схем и проектов
