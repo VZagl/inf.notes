@@ -45,6 +45,23 @@ cd /path/to/project && git status && git pull
 run_tests; rm -rf .tmp  # cleanup в любом случае
 ```
 
+## Окончания строк (Windows и Git)
+
+В репозитории зафиксированы **LF**: `.gitattributes`, `.editorconfig`, Prettier (`endOfLine: 'lf'`).
+
+Глобальный Git for Windows часто задаёт `core.autocrlf=true` (`C:/Program Files/Git/etc/gitconfig`). Это даёт «фантомные» изменения после `pnpm format`: в статусе много modified, в diff почти ничего не видно, после `git add` файлы пропадают из списка.
+
+**В этом клоне:** `git config --local core.autocrlf false` (перекрывает системный `true` только для этого репозитория).
+
+После добавления или правки `.gitattributes` один раз:
+
+```powershell
+git add --renormalize .
+git status
+```
+
+Осмысленные изменения EOL — отдельным коммитом; без коммита staged-изменения остаются только в индексе.
+
 ## Если ОС не определена
 
 - Спросить у пользователя явно
