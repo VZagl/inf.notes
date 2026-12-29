@@ -47,7 +47,7 @@ inf.notes/
 
 ### 4. Технические особенности
 
-- **Кодировка**: UTF-8 с CRLF (Windows-style line endings)
+- **Кодировка и EOL**: UTF-8, окончания строк LF (`.gitattributes`, Prettier `endOfLine: 'lf'`, `.editorconfig`)
 - **Табуляция**: Используй табы вместо пробелов (настроено в VS Code)
 - **Форматирование**: Prettier настроен для автоматического форматирования
 

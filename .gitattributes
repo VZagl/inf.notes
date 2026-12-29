@@ -1,0 +1,15 @@
+# Нормализация окончаний строк: LF в репозитории и в рабочей копии (см. .prettierrc.cjs, .editorconfig).
+# При core.autocrlf=true на Windows без этого файла Prettier и Git расходятся по EOL.
+
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary

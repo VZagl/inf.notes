@@ -1,8 +1,12 @@
 # git-merge-to-build — Merge текущей ветки в build (стенд)
 
-**Назначение:** При вызове `/git-merge-to-build` выполни merge **текущей** ветки (источник — любая, кроме `build`) в `build` с `--no-ff` и сообщением merge-коммита в формате Conventional Commits. Сгенерируй описание merge-коммита, покажи его пользователю и дождись подтверждения перед выполнением merge. Цель — осознанная выкладка на **HTTPS-стенд для проверки**: merge в `build`, затем push; push в `build` **может запустить деплой** (см. `docs/common/git-workflow.md`, `.github/workflows/deploy.yml`).
+**Назначение:** При вызове `/git-merge-to-build` выполни merge **текущей** ветки (источник — любая, кроме `build`) в `build` с `--no-ff` и сообщением merge-коммита в формате Conventional Commits. Сгенерируй описание merge-коммита, покажи его пользователю и дождись подтверждения перед выполнением merge. Цель — осознанная выкладка на **стенд для проверки**: merge в `build`, затем push. Что запускает push — в разделе [«Деплой»](../../docs/project/README.md#deploy).
 
-**Источники правил:** `docs/common/git-commit-description.md`, `docs/common/git-workflow.md`, `.github/workflows/deploy.yml`
+<a id="git-merge-to-build"></a>
+
+**Применимость:** сначала прочитать раздел [«Деплой»](../../docs/project/README.md#deploy). Если там указано, что стенд или ветка `build` **не используются**, — сообщить об этом и завершить, ничего не меняя.
+
+**Источники правил:** [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format), [git-workflow.md](../../docs/common/git-workflow.md#feature-branch-workflow), раздел [«Деплой»](../../docs/project/README.md#deploy)
 
 ---
 
@@ -36,16 +40,16 @@
 1. Выполни `git log <исходная_ветка> --oneline` и `git diff build..<исходная_ветка> --stat` (при отсутствии локальной истории — относительно `origin/build`, если применимо).
 2. Если в `build` уже есть все коммиты исходной ветки (пустой diff) — сообщи: «Нечего мержить: build уже содержит изменения <исходная_ветка>.» и заверши без merge.
 3. Проанализируй коммиты и изменённые файлы.
-4. Определи type (fix, feat, refactor, chore и т.д.) и scope по правилам `docs/common/git-commit-description.md`. Для выкладки стенда без явного product-изменения допустим `chore` (например scope `deploy` / `staging`).
+4. Определи type (fix, feat, refactor, chore и т.д.) и scope по [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format). Для выкладки стенда без явного product-изменения допустим `chore` (например scope `deploy` / `staging`).
 5. Создай заголовок: `type(scope): описание`.
-6. Сформируй **тело** по `docs/common/git-commit-description.md` → [«Тело коммита: смысл, а не инвентаризация»](../../docs/common/git-commit-description.md#тело-коммита-смысл-а-не-инвентаризация) и подраздел **«Merge-коммиты»**: что попадает на **стенд для проверки**, итог ветки, не перечень коммитов.
-7. **Важно:** Только продуктовые изменения (код, тесты, конфигурация, релевантные docs/spec). **Не упоминать** Memory Bank (см. `/git-merge-to`, шаг 4 п.6).
-8. Перед показом — **самопроверка** из `git-commit-description.md`.
+6. Сформируй **тело** по [телу коммита](../../docs/common/git-commit-description.md#commit-message-body) и [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits): что попадает на **стенд для проверки**, итог ветки, не перечень коммитов.
+7. **Важно:** Только продуктовые изменения (код, тесты, конфигурация, релевантные docs). См. `/git-merge-to`, шаг 4 п.6.
+8. Перед показом — **самопроверка** по [commit-self-check](../../docs/common/git-commit-description.md#commit-self-check).
 
 ### Шаг 5. Показать план и запросить подтверждение
 
 1. Выведи: исходная ветка, целевая ветка (`build`), полное сгенерированное сообщение merge-коммита в блоке кода.
-2. Напомни кратко: после merge для публикации на стенде нужен `git push origin build` (деплой — по настройкам CI-workflow; отдельным подтверждением, если пользователь согласится).
+2. Напомни кратко: после merge для публикации на стенде нужен `git push origin build` (деплой — по разделу [«Деплой»](../../docs/project/README.md#deploy); отдельным подтверждением, если пользователь согласится).
 3. Спроси: «Выполнить merge ветки <исходная_ветка> в build с этим сообщением? Продолжить?»
 4. Дождись явного ответа пользователя.
 5. Если пользователь просит изменить сообщение — внеси правки, покажи обновлённое, снова спроси подтверждение. Повторяй до подтверждения.
@@ -71,7 +75,7 @@
 
 ### Шаг 8. Push (только по отдельному подтверждению)
 
-1. Предложи: «Запушить `build` на origin? (`git push origin build` — может запустить деплой стенда по CI-workflow).»
+1. Предложи: «Запушить `build` на origin? (`git push origin build` — может запустить деплой стенда).»
 2. Выполняй push **только** после явного согласия.
 3. Не переключай пользователя обратно на исходную ветку без необходимости; можно предложить `git checkout <исходная_ветка>`.
 
@@ -81,7 +85,7 @@
 
 - **Merge без подтверждения:** Никогда не выполнять merge до явного подтверждения пользователя.
 - **Удаление веток:** Никогда не удалять и **не предлагать** удаление любой ветки (ни исходной, ни `build`, ни иных) в рамках этой команды.
-- **Сообщение merge-коммита:** Тело — смысл ветки для стенда по `git-commit-description.md`; без memory-bank.
+- **Сообщение merge-коммита:** Тело — смысл ветки для стенда по [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits).
 - **Кодировка:** Не использовать PowerShell `Out-File` или `[System.IO.File]::WriteAllText` для `.git-commit-msg.txt` — только инструмент `Write`. UTF-8 без BOM.
 - **Force push:** Не делать force push в `build`, `develop` или `main`.
 
@@ -90,19 +94,20 @@
 ## Важные замечания
 
 - **Конфликты:** При конфликтах merge — сообщить пользователю, предложить разрешить вручную.
-- **Роль `build`:** стенд для проверки, не замена `main` (релиз). Push в `develop` деплой не запускает; push в `build` или `main` **может запустить деплой** (см. `deploy.yml`, `git-workflow.md`).
+- **Роль `build`:** стенд для проверки, не замена `main` (релиз). Push в какие ветки запускает деплой — в разделе [«Деплой»](../../docs/project/README.md#deploy); политика веток — [git-workflow.md](../../docs/common/git-workflow.md#feature-branch-workflow).
 - **Источник:** любая ветка, кроме `build` (feature, `develop`, `main` и т.д.) — по выбору пользователя через текущий checkout.
 
 ---
 
 ## Чек-лист выполнения
 
+- [ ] Раздел [«Деплой»](../../docs/project/README.md#deploy) прочитан, стенд и ветка `build` в проекте используются
 - [ ] Текущая ветка определена и не является `build`
 - [ ] Ветка `build` найдена или создана после подтверждения
 - [ ] Целевая ветка `build` обновлена (fetch, pull при наличии remote)
 - [ ] Есть что мержить (`build..<исходная_ветка>` не пуст)
-- [ ] Заголовок merge по Conventional Commits; тело по `git-commit-description.md` (смысл ветки, merge-правила)
-- [ ] Самопроверка тела пройдена; memory-bank не упоминается
+- [ ] Заголовок merge по Conventional Commits; тело по [merge-коммитам](../../docs/common/git-commit-description.md#merge-commits)
+- [ ] Самопроверка тела пройдена; итог для стенда/продукта
 - [ ] План показан, подтверждение на merge получено
 - [ ] Файл `.git-commit-msg.txt` создан через `Write` (UTF-8 без BOM)
 - [ ] Merge выполнен с `--no-ff` и `-F .git-commit-msg.txt`

@@ -4,13 +4,15 @@
 
 ## Стратегия ветвления: Feature-Branch Workflow
 
+<a id="feature-branch-workflow"></a>
+
 Использовать **feature-branch workflow** с короткоживущими ветками. Вся разработка ведётся в отдельных ветках.
 
 **Структура веток:**
 
-- **`main`**: готова к продакшену / релизу, защищена. Push в `main` **может запустить деплой HTTPS-стенда**, если включён CI-workflow (`deploy.yml`; см. `.github/workflows/`, [run-and-build.md](../project/run-and-build.md)). Production на выделенный сервер — отдельно, сборка `pnpm build:prod`.
-- **`develop`**: интегрирует завершённые фичи, защищена (если отсутствует — использовать `main`). Push в `develop` деплой **не** запускает
-- **`build`**: долгоживущая ветка **HTTPS-стенда** (проверка нововведений). Не релиз и не замена `main`. Push в `build` **может запустить деплой** (те же правила CI, что для `main`, по настройкам workflow). Когда нужна пересборка для проверки — merge текущей ветки (часто `develop`) в `build` через `/git-merge-to-build` или вручную, затем push. Команда не удаляет и не предлагает удалять ветки
+- **`main`**: стабильная линия исходников, защищена. Push в `main` **может запустить CI** (деплой, сборку и т.п.), если это настроено в проекте — см. раздел [«Деплой»](../project/README.md#deploy).
+- **`develop`**: интегрирует завершённые фичи, защищена (если отсутствует — использовать `main`).
+- **`build`**: опциональная долгоживущая ветка под **стенд/проверку**, если так принято в проекте (например merge в `build` и push для пересборки стенда). Если ветки или CI нет — этот пункт не применяется. Команда не удаляет и не предлагает удалять ветки
 - **Feature-ветки**: создаются из `develop`, короткоживущие, для одной фичи/бага
 
 ### Именование веток
@@ -30,7 +32,11 @@ git checkout -b refactor/improve-logging-middleware
 
 ### Задачи Memory Bank и feature-ветки
 
-При старте задачи через `/van` (Memory Bank System) каждая задача получает отдельную короткоживущую feature-ветку. Операционные шаги — в `docs/common/memory-bank-usage.md` → «Git-ветка».
+<a id="memory-bank-branches"></a>
+
+Правила этого раздела и проверки Memory Bank перед merge действуют, только если Memory Bank [используется в проекте](../project/README.md#memory-bank).
+
+При старте задачи через `/van` (Memory Bank System) каждая задача получает отдельную короткоживущую feature-ветку. Операционные шаги — в разделе [«Git-ветка»](memory-bank-usage.md#git-branch).
 
 **Соглашение об именовании (из `task_id`):**
 
@@ -212,7 +218,7 @@ git commit -F .git-commit-msg.txt  # chore: разрешить конфликт�
 
 ## Чеклист работы с Git
 
-- [ ] Создана feature-ветка из develop/main с правильным именем (для задач Memory Bank — при `/van`, см. «Задачи Memory Bank и feature-ветки»)
+- [ ] Создана feature-ветка из develop/main с правильным именем (для задач Memory Bank — при `/van`, см. [«Задачи Memory Bank и feature-ветки»](#memory-bank-branches))
 - [ ] Для задачи Memory Bank выполнена pre-merge проверка completed-карточки и плановых документов
 - [ ] Коммиты атомарные и следуют Conventional Commits
 - [ ] Выполнен rebase на develop перед PR
