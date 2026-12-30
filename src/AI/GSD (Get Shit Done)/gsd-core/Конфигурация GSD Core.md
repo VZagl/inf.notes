@@ -11,6 +11,7 @@
 - [Git и ветки](#git-и-ветки)
 - [Параллелизация и worktree](#параллелизация-и-worktree)
 - [Workflow-переключатели](#workflow-переключатели)
+- [Intel (опционально)](#intel-опционально)
 - [Hooks в config](#hooks-в-config)
 - [Дополнительные ресурсы](#дополнительные-ресурсы)
 
@@ -61,6 +62,7 @@
 | `planner`         | Stall detection планировщика (порог минут)                         |
 | `ship`            | Секции тела PR                                                     |
 | `review`          | Внешние ревьюеры планов (plan bounce / convergence)                |
+| `intel`           | Опциональный поисковый индекс по кодовой базе в `.planning/intel/` |
 
 Пример минимального фрагмента (иллюстрация, не копируйте как единственный источник истины):
 
@@ -128,6 +130,16 @@ Worktree base mismatch (exit 42) — [Восстановление и устра
 | `cross_ai_execution`    | Делегирование фазы внешнему CLI    |
 
 Отключение research/plan_check ускоряет и удешевляет цикл на знакомом домене, но повышает риск промаха по требованиям.
+
+## Intel (опционально)
+
+Блок **`intel`** в `config.json` по умолчанию выключен (`intel.enabled: false`). При **`intel.enabled: true`**:
+
+- команда `/gsd-map-codebase --query <текст>` ищет по индексу в **`.planning/intel/`** (индекс строится при картировании и связанных шагах);
+- в каталоге могут появляться артефакты вроде `api-map.json`; человекочитаемый обзор API — через соответствующие intel-команды upstream (см. [COMMANDS.md](https://github.com/open-gsd/gsd-core/blob/main/docs/COMMANDS.md));
+- в **`plan_review.source_grounding_authority`** можно выбрать значение `intel` вместо `grep` для проверки имён символов в плане по уже построенному индексу (только если intel включён и карта актуальна).
+
+Включение: `/gsd-settings`, правка JSON вручную или по шагам установки upstream. Пока intel выключен, `--query` у `/gsd-map-codebase` недоступен — достаточно обычного картирования в `.planning/codebase/`. Подробности — [CONFIGURATION.md → Feature Flags](https://github.com/open-gsd/gsd-core/blob/main/docs/CONFIGURATION.md#feature-flags) и [Инициализация GSD Core](Инициализация%20GSD%20Core.md) (картирование).
 
 ## Hooks в config
 

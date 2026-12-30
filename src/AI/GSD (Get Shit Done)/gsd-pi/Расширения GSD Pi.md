@@ -20,7 +20,7 @@
 
 ## Skills
 
-Skills — переиспользуемые инструкции и сценарии, которые GSD подмешивает в контекст агента по правилам discovery.
+Skills — переиспользуемые инструкции и готовые цепочки шагов, которые GSD подмешивает в контекст агента по правилам discovery (не путать с workflow GSD Pi).
 
 - Обнаружение и предложения: настройка `skill_discovery` в `PREFERENCES.md` (`suggest`, always и др.).
 - Здоровье и статистика: `/gsd skill-health`, `/gsd skill-health <name>`.

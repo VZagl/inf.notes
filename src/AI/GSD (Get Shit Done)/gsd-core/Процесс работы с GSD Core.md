@@ -24,7 +24,7 @@
 
 ## Введение
 
-Документ описывает **рабочий цикл GSD Core** в проекте, где уже есть каталог `.planning/`. Установка и инициализация (`/gsd-new-project`, `/gsd-onboard`) — в [Установка GSD Core](Установка%20GSD%20Core.md). Файлы памяти проекта — в [Артефакты планирования](Артефакты%20планирования.md). Почему цикл устроен так — в [Инженерия контекста](Инженерия%20контекста.md).
+Документ описывает **рабочий цикл GSD Core** в проекте, где уже есть каталог `.planning/`. Установка пакета на машине — [Установка GSD Core](Установка%20GSD%20Core.md). Инициализация репозитория (`/gsd-new-project`, `/gsd-onboard`, карта кода) — [Инициализация GSD Core](Инициализация%20GSD%20Core.md). Файлы памяти проекта — в [Артефакты планирования](Артефакты%20планирования.md). Почему цикл устроен так — в [Инженерия контекста](Инженерия%20контекста.md).
 
 Официальная модель: [The phase loop](https://github.com/open-gsd/gsd-core/blob/main/docs/explanation/the-phase-loop.md).
 
@@ -110,7 +110,7 @@ How-to: [Execute a phase](https://github.com/open-gsd/gsd-core/blob/main/docs/ho
 
 Проверка не сводится к «тесты зелёные»: покрытие требований (REQ-ID), соответствие `CONTEXT.md`, цели фазы.
 
-**Команды:** `/gsd-verify-work`, шаги verify в workflow Ship; артефакт `VERIFICATION.md`.
+**Команды:** `/gsd-verify-work`, шаги verify в рабочем потоке (workflow) Ship; артефакт `VERIFICATION.md`.
 
 How-to: [Verify and ship](https://github.com/open-gsd/gsd-core/blob/main/docs/how-to/verify-and-ship.md).
 
@@ -163,6 +163,7 @@ How-to: [Verify and ship](https://github.com/open-gsd/gsd-core/blob/main/docs/ho
 ## Дополнительные ресурсы
 
 - [GSD Core](GSD%20Core.md) — индекс
+- [Инициализация GSD Core](Инициализация%20GSD%20Core.md)
 - [Артефакты планирования](Артефакты%20планирования.md)
 - [Команды GSD Core](Команды%20GSD%20Core.md)
 - [Your first project](https://github.com/open-gsd/gsd-core/blob/main/docs/tutorials/your-first-project.md)
