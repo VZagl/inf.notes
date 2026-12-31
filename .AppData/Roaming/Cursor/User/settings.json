@@ -585,5 +585,6 @@
 	"cursor.composer.queueMessageDefaultBehavior": "stop-and-send",
 	"cursor.composer.codeBlockWordWrap": true,
 	"cursor.composer.textSizeScale": 1.15,
-	"i18n-ally.dirStructure": "auto"
+	"i18n-ally.dirStructure": "auto",
+	"workbench.activityBar.location": "default"
 }
