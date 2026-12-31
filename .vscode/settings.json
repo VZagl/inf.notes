@@ -10,6 +10,18 @@
 	"prettier.prettierPath": "./node_modules/prettier",
 	"prettier.requireConfig": true,
 
+	"markdown.extension.toc.updateOnSave": true,
+	"markdown.extension.toc.levels": "2..6",
+	"markdown.extension.list.indentationSize": "inherit",
+
+	"[markdown]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.insertSpaces": true,
+		"editor.tabSize": 2,
+		"editor.detectIndentation": false
+	},
+
 	"workbench.colorCustomizations": {
 		"editor.selectionBackground": "#4d2e19cc",
 		"editor.inactiveSelectionBackground": "#4d2e1999",
