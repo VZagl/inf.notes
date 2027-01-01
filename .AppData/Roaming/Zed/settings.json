@@ -1,0 +1,35 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+	"diff_view_style": "unified",
+	"git_panel": {
+		"group_by": "staging"
+	},
+	"format_on_save": "on",
+	"prettier": {
+		"allowed": true
+	},
+	"minimap": {
+		"show": "always"
+	},
+	"soft_wrap": "editor_width",
+	"icon_theme": {
+		"mode": "dark",
+		"light": "Zed (Default)",
+		"dark": "Zed (Default)"
+	},
+	"base_keymap": "Zed",
+	"ui_font_size": 18,
+	"buffer_font_size": 18,
+	"theme": {
+		"mode": "dark",
+		"light": "One Light",
+		"dark": "Ayu Dark"
+	}
+}
